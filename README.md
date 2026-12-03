@@ -1,58 +1,105 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Raiz Viva — site de demonstração para ONGs
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> ⚠️ **Demonstração.** A "Raiz Viva — Associação para o Desenvolvimento Comunitário" é uma **organização fictícia**. Os textos, as imagens (ilustrações) e os documentos servem apenas de exemplo. Os números de impacto aparecem como marcadores (`[0 000]`) para serem preenchidos no painel.
 
-## About Laravel
+Site completo para associações e ONGs, feito pela **[GebaTech](https://baldetech-gb.infinityfreeapp.com)** (Bissau, Guiné-Bissau) para mostrar a potenciais clientes o que podemos construir.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+🌐 **Ver online:** https://raizviva-demo.wuaze.com
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## O que o site inclui
 
-## Learning Laravel
+**Site público** em três línguas: português (padrão), francês e inglês.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Página | Conteúdo |
+|---|---|
+| Início | Apresentação, números de impacto, carrossel de projetos, últimas notícias, parceiros |
+| Sobre nós | Missão, visão, valores, história e equipa (editável no painel) |
+| Projetos | Lista com filtros por **área** e **estado**, página de detalhe de cada projeto |
+| Notícias | Artigos com paginação |
+| Galeria | Álbuns de fotografias com visualizador (lightbox) |
+| Documentos | Relatórios em PDF organizados por categoria, com pesquisa |
+| Contacto | Formulário com proteção anti-spam; as mensagens chegam ao painel |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Áreas de intervenção de exemplo: Educação, Saúde, Agricultura, Água e saneamento.
+Regiões de exemplo: Bafatá, Cacheu, Oio, Gabú, Bolama.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Painel de administração** (`/admin`), onde a organização gere sozinha todo o conteúdo, em cada língua: projetos, notícias, álbuns, documentos e categorias, áreas, regiões, números de impacto, página "Sobre nós" e mensagens de contacto.
 
-## Agentic Development
+## Tecnologia
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- [Laravel 13](https://laravel.com) (PHP 8.3+)
+- [Filament 5](https://filamentphp.com): painel de administração
+- Bootstrap 5 + Vite
+- MySQL / MariaDB
+
+## Instalação local
+
+Requisitos: PHP 8.3 ou mais recente (com as extensões `intl`, `zip`, `gd`, `pdo_mysql`), Composer, Node.js e MySQL (por exemplo com XAMPP).
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/nanquna245/raiz-viva.git
+cd raiz-viva
 
-php artisan boost:install
+composer install
+npm install
+npm run build
+
+cp .env.example .env        # no Windows: copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+No ficheiro `.env`, configure a base de dados:
 
-## Contributing
+```env
+APP_LOCALE=pt
+APP_FALLBACK_LOCALE=en
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=raiz_viva
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+Crie a base de dados `raiz_viva` e depois:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan make:filament-user   # cria a sua conta de administrador
+php artisan serve
+```
 
-## Security Vulnerabilities
+Abra http://127.0.0.1:8000 (site) e http://127.0.0.1:8000/admin (painel).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Conteúdo de exemplo (opcional)
 
-## License
+O `--seed` cria as áreas, regiões, categorias de documentos, números de impacto e a página "Sobre nós". Para juntar notícias, álbuns e documentos de demonstração:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan db:seed --class=DemoNewsSeeder
+php artisan db:seed --class=DemoAlbumSeeder
+php artisan db:seed --class=DemoDocumentSeeder
+```
+
+## Segurança
+
+- Cabeçalhos de segurança HTTP no site e no painel.
+- Conteúdo rico filtrado contra HTML perigoso; uploads de imagem limitados a JPEG, PNG e WebP.
+- Formulário de contacto com honeypot e limite de envios.
+- Conta de demonstração opcional (definida em `config/site.php`): pode ver e editar, mas não pode apagar nem ler as mensagens de contacto.
+
+Nunca envie o ficheiro `.env` para o repositório: contém a chave da aplicação e as palavras-passe.
+
+## Quer um site assim para a sua organização?
+
+A **GebaTech** adapta este site às cores, conteúdos e línguas da sua associação ou ONG.
+
+📱 WhatsApp: [+245 956 777 116](https://wa.me/245956777116)
+
+---
+
+© GebaTech — Bissau, Guiné-Bissau. Todas as organizações, pessoas e dados apresentados nesta demonstração são fictícios.
