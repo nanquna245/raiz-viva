@@ -1,0 +1,6 @@
+*
+!.gitignore
+!gallery-demo/
+!gallery-demo/**
+!documents-demo/
+!documents-demo/**
